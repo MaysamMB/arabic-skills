@@ -2,7 +2,7 @@
 
 # مهارات عربية لـ Claude · Arabic Skills
 
-مجموعة مهارات (Skills) مفتوحة المصدر تساعد Claude على التعامل مع النص العربي بدقة: مراجعة السكريبتات، وتشكيل الكلمات لتُنطق صحيحًا في التعليق الصوتي، وغيرها. المجموعة قابلة للتوسّع: كل مهارة في مجلد مستقل داخل `skills/`.
+مجموعة مهارات (Skills) مفتوحة المصدر تساعد Claude على التعامل مع النص العربي بدقة: التدقيق اللغوي، وكتابة سكريبتات الفيديو، وتشكيل الكلمات لتُنطق صحيحًا في التعليق الصوتي. المجموعة قابلة للتوسّع: كل مهارة في مجلد مستقل داخل `skills/`.
 
 
 [![skills](https://github.com/MaysamMB/arabic-skills/actions/workflows/skills.yml/badge.svg)](https://github.com/MaysamMB/arabic-skills/actions/workflows/skills.yml)
@@ -13,15 +13,24 @@
 
 </div>
 
-An open collection of Claude skills for Arabic text: script review, tashkeel (diacritics) for correct TTS pronunciation, and more to come. Each skill lives in its own folder under `skills/`.
+An open collection of Claude skills for Arabic text: proofreading, video scripts, and tashkeel (diacritics) for correct TTS pronunciation. Each skill lives in its own folder under `skills/`.
 
 ## المهارات · Skills
 
 <!-- skills:start -->
 | Skill | What it does |
 |---|---|
+| [`arabic-proofreading`](skills/arabic-proofreading/SKILL.md) | Proofread and edit Arabic text (MSA or dialect) for spelling, hamza, grammar, punctuation and style, returning corrected text plus a change table that explains each fix. Use for articles, posts, captions, scripts, CVs, academic or work documents written in Arabic. |
 | [`arabic-script-tashkeel`](skills/arabic-script-tashkeel/SKILL.md) | Review an Arabic narration or video script and add the tashkeel needed for correct TTS pronunciation; use before generating Arabic voiceover (Edge TTS, ElevenLabs) or when a word is mispronounced. |
+| [`arabic-video-script`](skills/arabic-video-script/SKILL.md) | Write Arabic video scripts (YouTube Shorts, Reels, TikTok, or long YouTube videos) in MSA or a dialect, with a strong hook, timed voiceover, on-screen text, shot list and publishing kit (titles, description, hashtags, thumbnail text). Use when someone asks for an Arabic video idea, script, storyboard or voiceover text. |
 <!-- skills:end -->
+
+## سير العمل المقترح · Suggested workflow
+
+```
+arabic-video-script  →  arabic-proofreading  →  arabic-script-tashkeel  →  TTS / recording
+   (write + time)          (correct the text)       (mark ambiguous words)
+```
 
 ## مثال · Example
 
@@ -55,7 +64,8 @@ Download the `.skill` file from [Releases](https://github.com/MaysamMB/arabic-sk
 
 ```bash
 # skills CLI
-npx skills add MaysamMB/arabic-skills --skill arabic-script-tashkeel
+npx skills add MaysamMB/arabic-skills                              # all skills
+npx skills add MaysamMB/arabic-skills --skill arabic-proofreading   # one skill
 
 # or as a plugin marketplace (inside Claude Code)
 /plugin marketplace add MaysamMB/arabic-skills

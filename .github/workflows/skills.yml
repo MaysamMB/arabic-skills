@@ -26,6 +26,11 @@ jobs:
       - name: Smoke-test bundled scripts
         run: |
           python3 skills/arabic-script-tashkeel/scripts/check_letters.py --text "بينما غيرك تقدم" "بينما غَيْرَكَ تقدّم"
+          # linter must flag known errors (exit 1) and pass clean text (exit 0)
+          if python3 skills/arabic-proofreading/scripts/arabic_lint.py --text "إنشاء الله لاكن هاذا شيئ"; then exit 1; fi
+          python3 skills/arabic-proofreading/scripts/arabic_lint.py --text "إن شاء الله، لكن هذا شيء مهم."
+          printf 'التسويف لا يدمّرك دفعةً واحدة. || التسويف\nيبدأ بجملة صغيرة: سأبدأ غدًا. || سأبدأ غدًا\n' > /tmp/s.txt
+          python3 skills/arabic-video-script/scripts/script_timing.py /tmp/s.txt --target 7 --voice tts
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')

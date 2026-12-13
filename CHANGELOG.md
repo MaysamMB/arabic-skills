@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 (2026-12-13)
+
+- New skill: `arabic-proofreading`, proofread and edit Arabic (MSA or dialect) for spelling, hamza, grammar, punctuation and style, with a change table that explains each fix.
+  - `references/common-errors.md`: hamza, ة/ه, ى/ي, alef after waw al-jama'a, tanween, numbers 3–10, agreement, moods, kana/inna, the five nouns, common usage errors and English calques.
+  - `references/punctuation.md`: Arabic punctuation and spacing.
+  - `scripts/arabic_lint.py`: mechanical checks (Latin punctuation, spacing, repeated words, tatweel, Persian letters, invisible characters, mixed digits, frequent misspellings, hamzat al-wasl on 5/6-letter masdars, missing alef after waw al-jama'a).
+- New skill: `arabic-video-script`, Arabic scripts for Shorts/Reels/TikTok and long YouTube videos: brief, structure, hooks, timing, on-screen text, shot list, publishing kit and self-review.
+  - `references/hooks.md`: 12 hook patterns with MSA and dialect examples.
+  - `references/formats.md`: 11 short-form formats plus a long-form skeleton.
+  - `scripts/script_timing.py`: per-line timing, word budget, on-screen text checks and a storyboard CSV (pace calibrated on real ar-SA TTS narration).
+
 ## 0.1.0 (2026-12-13)
 
 - New skill: `arabic-script-tashkeel`, review an Arabic narration script and add the tashkeel a TTS voice needs (passive verbs, homographs, shadda, case endings, pausal sukun).

@@ -1,7 +1,7 @@
 {
   "name": "arabic-skills",
-  "version": "0.1.0",
-  "description": "Skills for working with Arabic text in Claude: script review, tashkeel for TTS voiceover, and more.",
+  "version": "0.2.0",
+  "description": "Skills for working with Arabic text in Claude: proofreading, video scripts, and tashkeel for TTS voiceover.",
   "author": {
     "name": "Maysam Baradiya",
     "url": "https://github.com/MaysamMB"
