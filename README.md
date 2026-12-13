@@ -7,6 +7,7 @@
 
 [![skills](https://github.com/MaysamMB/arabic-skills/actions/workflows/skills.yml/badge.svg)](https://github.com/MaysamMB/arabic-skills/actions/workflows/skills.yml)
 [![Release](https://img.shields.io/github/v/release/MaysamMB/arabic-skills?label=release)](https://github.com/MaysamMB/arabic-skills/releases)
+[![Scanned by SkillSpector](https://img.shields.io/badge/scanned%20by-NVIDIA%20SkillSpector-76B900)](https://github.com/NVIDIA/SkillSpector)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Claude Skills](https://img.shields.io/badge/Claude-Skills-D97757)](https://github.com/MaysamMB/arabic-skills/tree/main/skills)
 ![Arabic](https://img.shields.io/badge/lang-العربية-2E4057)
@@ -87,7 +88,7 @@ python3 tools/skilltool.py validate   # name, description, size and file-count c
 python3 tools/skilltool.py build      # dist/<name>.skill for claude.ai upload
 ```
 
-Every push and pull request runs `validate` in GitHub Actions. Pushing a tag like `v0.2.0` builds all skills and attaches the `.skill` files to a GitHub Release.
+Every push and pull request runs `validate` and an [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) security scan in GitHub Actions; any HIGH or CRITICAL finding fails the build. Pushing a tag like `v0.2.0` builds all skills and attaches the `.skill` files to a GitHub Release.
 
 ## الترخيص · License
 

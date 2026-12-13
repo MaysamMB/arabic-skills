@@ -41,7 +41,7 @@ WASL_PATTERNS = [
 PREFIX = re.compile(f"^(?:و|ف)?(?:ب|ك|ل)?(?:ال)?")
 # Particles/pronouns that need hamzat al-qat'. Flag the bare-alef spelling only.
 QAT_WORDS = {"الى": "إلى", "انت": "أنت", "انتم": "أنتم", "انا": "أنا", "اذا": "إذا", "او": "أو"}
-INVISIBLE = {"‌": "ZWNJ", "‍": "ZWJ", "‎": "LRM", "‏": "RLM", "؜": "ALM", "﻿": "BOM"}
+INVISIBLE = {"\u200C": "ZWNJ", "\u200D": "ZWJ", "\u200E": "LRM", "\u200F": "RLM", "\u061C": "ALM", "\uFEFF": "BOM"}
 LATIN_PUNCT = {",": "،", ";": "؛", "?": "؟"}
 
 

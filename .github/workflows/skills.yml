@@ -32,9 +32,57 @@ jobs:
           printf 'التسويف لا يدمّرك دفعةً واحدة. || التسويف\nيبدأ بجملة صغيرة: سأبدأ غدًا. || سأبدأ غدًا\n' > /tmp/s.txt
           python3 skills/arabic-video-script/scripts/script_timing.py /tmp/s.txt --target 7 --voice tts
 
+  security-scan:
+    # NVIDIA SkillSpector static scan (no LLM). Fails on any HIGH or CRITICAL finding.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install SkillSpector (pinned commit)
+        run: python -m pip install "skillspector @ git+https://github.com/NVIDIA/SkillSpector.git@87229b3e73177bf1970d27915b3716ecb3d78eb9"
+      - name: Scan every skill
+        run: |
+          skillspector scan skills/ --recursive --no-llm \
+            --format json --output skillspector.json \
+            --report sarif=skillspector.sarif --report markdown=skillspector.md || true
+          cat skillspector.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Fail on HIGH or CRITICAL findings
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          d = json.load(open("skillspector.json"))
+          skills = [s for s in d.get("skills", [d]) if "issues" in s]
+          bad = [(s.get("name", "skill"), i["id"], i["severity"], i["location"]["file"])
+                 for s in skills for i in s["issues"] if i["severity"] in ("HIGH", "CRITICAL")]
+          for b in bad:
+              print("::error::%s %s %s in %s" % b)
+          print(f"{len(skills)} skills scanned, {len(bad)} HIGH/CRITICAL findings")
+          sys.exit(1 if bad else 0)
+          EOF
+      - name: Upload SARIF to code scanning
+        if: always()
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: skillspector.sarif
+          category: skillspector
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: skillspector-report
+          path: |
+            skillspector.json
+            skillspector.sarif
+            skillspector.md
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: validate
+    needs: [validate, security-scan]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

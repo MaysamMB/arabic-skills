@@ -20,12 +20,12 @@ SUSPICIOUS = {
     "ی": "Persian ya (U+06CC), use ي (U+064A)",
     "ک": "Persian kaf (U+06A9), use ك (U+0643)",
     "ـ": "tatweel (U+0640)",
-    "‌": "zero-width non-joiner (U+200C)",
-    "‍": "zero-width joiner (U+200D)",
-    "‎": "left-to-right mark (U+200E)",
-    "‏": "right-to-left mark (U+200F)",
-    "؜": "Arabic letter mark (U+061C)",
-    "﻿": "byte order mark (U+FEFF)",
+    "\u200C": "zero-width non-joiner (U+200C)",
+    "\u200D": "zero-width joiner (U+200D)",
+    "\u200E": "left-to-right mark (U+200E)",
+    "\u200F": "right-to-left mark (U+200F)",
+    "\u061C": "Arabic letter mark (U+061C)",
+    "\uFEFF": "byte order mark (U+FEFF)",
 }
 
 
