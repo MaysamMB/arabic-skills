@@ -1,0 +1,77 @@
+<div dir="rtl">
+
+# مهارات عربية لـ Claude · Arabic Skills
+
+مجموعة مهارات (Skills) مفتوحة المصدر تساعد Claude على التعامل مع النص العربي بدقة: مراجعة السكريبتات، وتشكيل الكلمات لتُنطق صحيحًا في التعليق الصوتي، وغيرها. المجموعة قابلة للتوسّع: كل مهارة في مجلد مستقل داخل `skills/`.
+
+</div>
+
+An open collection of Claude skills for Arabic text: script review, tashkeel (diacritics) for correct TTS pronunciation, and more to come. Each skill lives in its own folder under `skills/`.
+
+## المهارات · Skills
+
+<!-- skills:start -->
+| Skill | What it does |
+|---|---|
+| [`arabic-script-tashkeel`](skills/arabic-script-tashkeel/SKILL.md) | Review an Arabic narration or video script and add the tashkeel needed for correct TTS pronunciation; use before generating Arabic voiceover (Edge TTS, ElevenLabs) or when a word is mispronounced. |
+<!-- skills:end -->
+
+## مثال · Example
+
+<div dir="rtl">
+
+سكريبت فيديو قصير عن التسويف، قُرئ بصوت `ar-SA-HamedNeural` من Edge TTS. الكلمات التي أخطأ الصوت في نطقها قبل التشكيل:
+
+</div>
+
+| قبل · Before | بعد · After | السبب · Why |
+|---|---|---|
+| بينما غيرك تقدّم | بينما غَيْرَكَ تقدّم | قُرئت «غيّرك» (فعل) بدل «غيرَك» (اسم) · homograph |
+| من رصيد مستقبلك | من رصيد مُسْتَقْبَلِكْ | ضبط نهاية الكلمة ووقف بالسكون · case ending + pausal sukun |
+| لكنه يسحب بهدوء | لكنه يُسْحَبُ بهدوء | المبني للمجهول يُقرأ معلومًا بدون ضمة · passive verb |
+
+## التثبيت · Install
+
+### Claude.ai (Free / Pro / Max)
+
+<div dir="rtl">
+
+1. نزّلي ملف المهارة `.skill` من صفحة [Releases](https://github.com/MaysamMB/arabic-skills/releases) (أو اضغطي المجلد بنفسك).
+2. في claude.ai افتحي **Customize ← Skills** وارفعي الملف.
+3. فعّلي المهارة. يتطلب ذلك تفعيل تنفيذ الكود (Code execution).
+
+</div>
+
+Download the `.skill` file from [Releases](https://github.com/MaysamMB/arabic-skills/releases), then upload it in **Customize → Skills** on claude.ai.
+
+### Claude Code
+
+```bash
+# skills CLI
+npx skills add MaysamMB/arabic-skills --skill arabic-script-tashkeel
+
+# or as a plugin marketplace (inside Claude Code)
+/plugin marketplace add MaysamMB/arabic-skills
+/plugin install arabic-skills@arabic-skills
+```
+
+## المساهمة والتطوير · Contributing
+
+<div dir="rtl">
+
+المستودع مصمَّم ليكبر: أضيفي مهارة جديدة بأمر واحد، وتحقّقي منها، ثم ابني ملفات `.skill`. التفاصيل في [CONTRIBUTING.md](CONTRIBUTING.md).
+
+</div>
+
+```bash
+python3 tools/skilltool.py new arabic-proofreading "Proofread Arabic text for grammar and spelling ..."
+python3 tools/skilltool.py sync       # refresh the skills table above
+python3 tools/skilltool.py validate   # name, description, size and file-count checks
+python3 tools/skilltool.py build      # dist/<name>.skill for claude.ai upload
+```
+
+Every push and pull request runs `validate` in GitHub Actions. Pushing a tag like `v0.2.0` builds all skills and attaches the `.skill` files to a GitHub Release.
+
+## الترخيص · License
+
+MIT © 2026 Maysam Baradiya

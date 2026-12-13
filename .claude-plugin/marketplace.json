@@ -1,0 +1,22 @@
+{
+  "name": "arabic-skills",
+  "owner": {
+    "name": "Maysam Baradiya",
+    "url": "https://github.com/MaysamMB"
+  },
+  "metadata": {
+    "version": "0.1.0",
+    "description": "Arabic text skills for Claude: script review, tashkeel for TTS voiceover, and more."
+  },
+  "plugins": [
+    {
+      "name": "arabic-skills",
+      "description": "Skills for working with Arabic text in Claude: script review, tashkeel for TTS voiceover, and more.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Maysam Baradiya"
+      },
+      "source": "./"
+    }
+  ]
+}
