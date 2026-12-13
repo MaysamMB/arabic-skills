@@ -4,6 +4,13 @@
 
 مجموعة مهارات (Skills) مفتوحة المصدر تساعد Claude على التعامل مع النص العربي بدقة: مراجعة السكريبتات، وتشكيل الكلمات لتُنطق صحيحًا في التعليق الصوتي، وغيرها. المجموعة قابلة للتوسّع: كل مهارة في مجلد مستقل داخل `skills/`.
 
+
+[![skills](https://github.com/MaysamMB/arabic-skills/actions/workflows/skills.yml/badge.svg)](https://github.com/MaysamMB/arabic-skills/actions/workflows/skills.yml)
+[![Release](https://img.shields.io/github/v/release/MaysamMB/arabic-skills?label=release)](https://github.com/MaysamMB/arabic-skills/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Claude Skills](https://img.shields.io/badge/Claude-Skills-D97757)](https://github.com/MaysamMB/arabic-skills/tree/main/skills)
+![Arabic](https://img.shields.io/badge/lang-العربية-2E4057)
+
 </div>
 
 An open collection of Claude skills for Arabic text: script review, tashkeel (diacritics) for correct TTS pronunciation, and more to come. Each skill lives in its own folder under `skills/`.
